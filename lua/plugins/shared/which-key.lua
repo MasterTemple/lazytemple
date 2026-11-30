@@ -44,7 +44,7 @@ return {
                 { "<leader>q", group = "[Q]uickFix" },
                 { "<leader>qa", group = "[Q]uickFix [A]dd" },
                 { "<leader>h", group = "Git [H]unk", mode = { "n", "v" } }, -- Enable gitsigns recommended keymaps first
-                { "<leader>g", group = "[G]it TreeDiff" },
+                { "<leader>g", group = "[G]it Hindsight" },
                 { "gr", group = "LSP Actions", mode = { "n" } },
 
 

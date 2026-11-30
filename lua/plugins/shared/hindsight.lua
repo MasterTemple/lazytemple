@@ -1,18 +1,18 @@
 return {
     {
-        -- Local-only (no remote), so it lives in plugins/personal
-        dir = "~/Development/nvim-plugins/tree-diff.nvim",
+        "MasterTemple/hindsight.nvim",
+        dev = true, -- use ~/Development/nvim-plugins/hindsight.nvim when present
         dependencies = { "nvim-telescope/telescope.nvim" },
         cmd = {
-            "TreeDiff",
-            "TreeDiffFiles",
-            "TreeDiffHunks",
-            "TreeDiffAllHunks",
-            "TreeDiffQuickfix",
-            "TreeDiffClear",
-            "TreeDiffToggle",
-            "TreeDiffResume",
-            "TreeDiffHistory",
+            "Hindsight",
+            "HindsightFiles",
+            "HindsightHunks",
+            "HindsightAllHunks",
+            "HindsightQuickfix",
+            "HindsightClear",
+            "HindsightToggle",
+            "HindsightResume",
+            "HindsightHistory",
         },
         opts = {
             -- log_args = { "--all" }, -- show commits from every branch in the picker
@@ -51,18 +51,18 @@ return {
             },
         },
         config = function(_, opts)
-            require("tree-diff").setup(opts)
-            require("telescope").load_extension("tree_diff")
+            require("hindsight").setup(opts)
+            require("telescope").load_extension("hindsight")
         end,
         keys = {
-            { "<leader>gd", "<cmd>TreeDiff<cr>", desc = "TreeDiff: pick commits" },
-            { "<leader>gf", "<cmd>TreeDiffFiles<cr>", desc = "TreeDiff: changed files" },
-            { "<leader>gh", "<cmd>TreeDiffHunks<cr>", desc = "TreeDiff: changes in buffer" },
-            { "<leader>gH", "<cmd>TreeDiffAllHunks<cr>", desc = "TreeDiff: all changes" },
-            { "<leader>gq", "<cmd>TreeDiffQuickfix<cr>", desc = "TreeDiff: changes to quickfix" },
-            { "<leader>gt", "<cmd>TreeDiffToggle<cr>", desc = "TreeDiff: toggle / resume last" },
-            { "<leader>gl", "<cmd>TreeDiffHistory<cr>", desc = "TreeDiff: history" },
-            { "<leader>gx", "<cmd>TreeDiffClear<cr>", desc = "TreeDiff: clear" },
+            { "<leader>gd", "<cmd>Hindsight<cr>", desc = "Hindsight: pick commits" },
+            { "<leader>gf", "<cmd>HindsightFiles<cr>", desc = "Hindsight: changed files" },
+            { "<leader>gh", "<cmd>HindsightHunks<cr>", desc = "Hindsight: changes in buffer" },
+            { "<leader>gH", "<cmd>HindsightAllHunks<cr>", desc = "Hindsight: all changes" },
+            { "<leader>gq", "<cmd>HindsightQuickfix<cr>", desc = "Hindsight: changes to quickfix" },
+            { "<leader>gt", "<cmd>HindsightToggle<cr>", desc = "Hindsight: toggle / resume last" },
+            { "<leader>gl", "<cmd>HindsightHistory<cr>", desc = "Hindsight: history" },
+            { "<leader>gx", "<cmd>HindsightClear<cr>", desc = "Hindsight: clear" },
         },
     },
 }
