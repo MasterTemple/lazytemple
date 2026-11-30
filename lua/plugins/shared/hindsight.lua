@@ -13,6 +13,7 @@ return {
             "HindsightToggle",
             "HindsightResume",
             "HindsightHistory",
+            "HindsightReview",
         },
         opts = {
             -- log_args = { "--all" }, -- show commits from every branch in the picker
@@ -31,6 +32,8 @@ return {
                 -- dir_icon = "●",
                 -- status_text = { A = "A", M = "M", D = "D", R = "R", ["?"] = "?" },
             },
+
+            -- review = { context = 3, foldlevel = 99, open = "current" }, -- :HindsightReview buffer
 
             -- history = { enabled = true, max = 50 }, -- remembered comparisons per repo
 
@@ -60,6 +63,7 @@ return {
             { "<leader>gh", "<cmd>HindsightHunks<cr>", desc = "Hindsight: changes in buffer" },
             { "<leader>gH", "<cmd>HindsightAllHunks<cr>", desc = "Hindsight: all changes" },
             { "<leader>gq", "<cmd>HindsightQuickfix<cr>", desc = "Hindsight: changes to quickfix" },
+            { "<leader>gr", "<cmd>HindsightReview<cr>", desc = "Hindsight: review changes" },
             { "<leader>gt", "<cmd>HindsightToggle<cr>", desc = "Hindsight: toggle / resume last" },
             { "<leader>gl", "<cmd>HindsightHistory<cr>", desc = "Hindsight: history" },
             { "<leader>gx", "<cmd>HindsightClear<cr>", desc = "Hindsight: clear" },
