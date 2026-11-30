@@ -10,6 +10,9 @@ return {
             "TreeDiffAllHunks",
             "TreeDiffQuickfix",
             "TreeDiffClear",
+            "TreeDiffToggle",
+            "TreeDiffResume",
+            "TreeDiffHistory",
         },
         opts = {
             -- log_args = { "--all" }, -- show commits from every branch in the picker
@@ -29,11 +32,13 @@ return {
                 -- status_text = { A = "A", M = "M", D = "D", R = "R", ["?"] = "?" },
             },
 
+            -- history = { enabled = true, max = 50 }, -- remembered comparisons per repo
+
             -- Colors: "#hex" (fg; bg for *_line), a highlight group name to link, or { fg=, bg=, bold= }
             colors = {
-                -- add = "#9ece6a",
-                -- change = "#e0af68",
-                -- delete = "#f7768e",
+                add = "#9ece6a",
+                change = "#e0af68",
+                delete = "#f7768e",
                 -- add_line = "#1f2d1f",
                 -- change_line = "#2d2a1f",
                 -- delete_line = "#2d1f22",
@@ -55,6 +60,8 @@ return {
             { "<leader>gh", "<cmd>TreeDiffHunks<cr>", desc = "TreeDiff: changes in buffer" },
             { "<leader>gH", "<cmd>TreeDiffAllHunks<cr>", desc = "TreeDiff: all changes" },
             { "<leader>gq", "<cmd>TreeDiffQuickfix<cr>", desc = "TreeDiff: changes to quickfix" },
+            { "<leader>gt", "<cmd>TreeDiffToggle<cr>", desc = "TreeDiff: toggle / resume last" },
+            { "<leader>gl", "<cmd>TreeDiffHistory<cr>", desc = "TreeDiff: history" },
             { "<leader>gx", "<cmd>TreeDiffClear<cr>", desc = "TreeDiff: clear" },
         },
     },
