@@ -14,6 +14,8 @@ return {
             "HindsightResume",
             "HindsightHistory",
             "HindsightReview",
+            "HindsightReviewPick",
+            "HindsightReviewHere",
         },
         opts = {
             -- log_args = { "--all" }, -- show commits from every branch in the picker
@@ -63,7 +65,9 @@ return {
             { "<leader>gh", "<cmd>HindsightHunks<cr>", desc = "Hindsight: changes in buffer" },
             { "<leader>gH", "<cmd>HindsightAllHunks<cr>", desc = "Hindsight: all changes" },
             { "<leader>gq", "<cmd>HindsightQuickfix<cr>", desc = "Hindsight: changes to quickfix" },
-            { "<leader>gr", "<cmd>HindsightReview<cr>", desc = "Hindsight: review changes" },
+            { "<leader>gr", "<cmd>HindsightReview<cr>", desc = "Hindsight: review changes (neo-tree node / repo)" },
+            { "<leader>gR", "<cmd>HindsightReviewPick<cr>", desc = "Hindsight: review a directory (pick)" },
+            { "<leader>g.", "<cmd>HindsightReviewHere<cr>", desc = "Hindsight: review this file's directory" },
             { "<leader>gt", "<cmd>HindsightToggle<cr>", desc = "Hindsight: toggle / resume last" },
             { "<leader>gl", "<cmd>HindsightHistory<cr>", desc = "Hindsight: history" },
             { "<leader>gx", "<cmd>HindsightClear<cr>", desc = "Hindsight: clear" },
