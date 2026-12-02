@@ -129,9 +129,8 @@ return {
                 ts_ls = {},
 
                 stylua = {}, -- Used to format Lua code
-                pyright = {},
                 ruff = {},
-                ty = {},
+                ty = {}, -- Python type checker / LSP (replaces pyright)
 
                 -- Special Lua Config, as recommended by neovim help docs
                 lua_ls = {
@@ -237,7 +236,15 @@ return {
             --    :Mason
             --
             -- You can press `g?` for help in this menu.
-            local ensure_installed = vim.tbl_keys(servers or {})
+            -- Pinned versions: mason-registry may lag behind upstream releases
+            local pinned = {
+                ty = "1.0.0",
+            }
+
+            local ensure_installed = {}
+            for name in pairs(servers) do
+                table.insert(ensure_installed, pinned[name] and { name, version = pinned[name] } or name)
+            end
             vim.list_extend(ensure_installed, {
                 -- You can add other tools here that you want Mason to install
             })
